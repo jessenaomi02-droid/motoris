@@ -6,48 +6,282 @@
     <title>Dashboard | Motoris</title>
     <link rel="stylesheet" href="css/styles.css" />
     <style>
-      .dash-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-      .dash-head h1 { margin: 0 0 4px; }
-      .dash-meta { display: flex; align-items: center; gap: 12px; color: #6b7785; font-size: .9rem; }
+      .dash-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e9f0;
+      }
+      .dash-head h1 {
+        margin: 0 0 4px;
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+        color: #102a43;
+      }
+      .dash-head .muted {
+        font-size: 0.92rem;
+        color: #627d98;
+      }
+      .dash-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #627d98;
+        font-size: 0.86rem;
+      }
+      .updated-pill {
+        background: #f0f4f8;
+        color: #486581;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+      .updated-pill:empty {
+        display: none;
+      }
 
-      .section-label { margin: 24px 0 10px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7785; }
-      .stat { border-left: 4px solid #cbd2d9; }
+      .section-label {
+        margin: 24px 0 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #627d98;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .stat {
+        padding: 18px 20px;
+        border-radius: 12px;
+        border-left: 4px solid #cbd5e1;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .stat:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      }
       .stat-blue { border-left-color: #2563eb; }
       .stat-green { border-left-color: #16a34a; }
       .stat-amber { border-left-color: #f59e0b; }
       .stat-red { border-left-color: #dc2626; }
-      .stat-label { font-weight: 600; margin-top: 2px; }
-      .stat-note { color: #6b7785; font-size: .82rem; margin-top: 4px; }
+      .stat-value {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #102a43;
+        line-height: 1.2;
+      }
+      .stat-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #334e68;
+        margin-top: 6px;
+      }
+      .stat-note {
+        color: #627d98;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        min-height: 1.1em;
+      }
 
-      .panels { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 16px; }
-      .panels-even { grid-template-columns: 1fr 1fr; }
-      .panel { padding: 18px; min-width: 0; }
-      .panel h3 { margin: 0 0 14px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-      .panel .count { background: #eef1f5; color: #52606d; font-size: .78rem; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
-      .empty { color: #6b7785; padding: 18px 0; text-align: center; }
+      .panels {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .panels-even {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+      .panel h3 {
+        margin: 0 0 14px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #102a43;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .panel .count {
+        background: #eef2f6;
+        color: #334e68;
+        font-size: 0.76rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .empty {
+        color: #627d98;
+        padding: 28px 12px;
+        text-align: center;
+        font-size: 0.9rem;
+        background: #f8fafc;
+        border-radius: 8px;
+      }
 
-      .chart { display: flex; align-items: flex-end; gap: 14px; height: 190px; padding-top: 10px; }
-      .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-      .bars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%; }
-      .bar { width: 40%; max-width: 28px; min-height: 2px; border-radius: 4px 4px 0 0; }
-      .bar-fuel { background: #2563eb; }
-      .bar-maint { background: #f59e0b; }
-      .chart-label { margin-top: 8px; font-size: .78rem; color: #6b7785; }
-      .legend { display: flex; gap: 16px; font-size: .82rem; color: #52606d; margin-bottom: 4px; }
-      .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+      .chart-wrap {
+        background: #f8fafc;
+        border: 1px solid #edf2f7;
+        border-radius: 10px;
+        padding: 14px 14px 10px;
+      }
+      .legend {
+        display: flex;
+        gap: 18px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #486581;
+        margin-bottom: 10px;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
       .legend .l-fuel::before { background: #2563eb; }
       .legend .l-maint::before { background: #f59e0b; }
 
-      .fault-list { list-style: none; margin: 0; padding: 0; }
-      .fault-list li { padding: 11px 0; border-top: 1px solid #eef1f5; }
-      .fault-list li:first-child { border-top: 0; padding-top: 0; }
-      .fault-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-      .fault-meta { color: #6b7785; font-size: .84rem; margin-top: 3px; }
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        height: 185px;
+        padding-top: 8px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .chart-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        min-width: 0;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+      }
+      .bar {
+        width: 38%;
+        max-width: 26px;
+        min-height: 3px;
+        border-radius: 5px 5px 0 0;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .bar:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+      .bar-fuel { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); }
+      .bar-maint { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); }
+      .chart-label {
+        margin-top: 8px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #627d98;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
 
-      .panel table th, .panel table td { padding: 10px 8px; }
+      .fault-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .fault-list li {
+        padding: 12px 0;
+        border-top: 1px solid #eef2f6;
+      }
+      .fault-list li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .fault-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .fault-problem {
+        color: #102a43;
+        font-size: 0.9rem;
+      }
+      .fault-meta {
+        color: #627d98;
+        font-size: 0.8rem;
+        margin-top: 4px;
+      }
 
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .panel table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .panel table th {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #627d98;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+      }
+      .panel table th,
+      .panel table td {
+        padding: 10px 8px;
+        font-size: 0.88rem;
+      }
+      .panel table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+        transition: background-color 0.12s ease;
+      }
+      .panel table tbody tr:hover {
+        background-color: #f8fafc;
+      }
+      .panel table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      @media (max-width: 1100px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       @media (max-width: 900px) {
-        .panels, .panels-even { grid-template-columns: 1fr; }
+        .panels,
+        .panels-even {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 520px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -62,43 +296,65 @@
             <div class="muted" id="subtitle"></div>
           </div>
           <div class="dash-meta">
-            <span id="updated"></span>
+            <span class="updated-pill" id="updated"></span>
             <button class="btn btn-light" id="refresh-btn">Refresh</button>
           </div>
         </div>
 
-        <p class="error" id="error" hidden></p>
+        <p class="error" id="error" role="alert" hidden></p>
+
         <div class="card panel" id="no-access" hidden>
           <h3>Welcome</h3>
-          <p class="muted">The fleet dashboard is for administrators, managers, finance officers and mechanics. Drivers can use the pages in the menu.</p>
+          <p class="muted">
+            The fleet dashboard is for administrators, managers, finance officers, and mechanics. Drivers can use the pages in the menu.
+          </p>
         </div>
 
         <div id="dashboard">
-          <div class="section-label">Fleet</div>
+          <div class="section-label">Fleet Overview</div>
           <div class="stats" id="stats-fleet"></div>
 
-          <div class="section-label">This month</div>
+          <div class="section-label">This Month</div>
           <div class="stats" id="stats-month"></div>
 
           <div class="panels">
             <div class="card panel">
-              <h3>Fuel and maintenance spending <span class="muted" style="font-weight:400;font-size:.82rem">last 6 months</span></h3>
-              <div class="legend"><span class="l-fuel">Fuel</span><span class="l-maint">Maintenance</span></div>
-              <div class="chart" id="chart"></div>
+              <h3>
+                <span>Fuel &amp; maintenance spending</span>
+                <span class="muted" style="font-weight:400;font-size:0.82rem">Last 6 months</span>
+              </h3>
+              <div class="chart-wrap">
+                <div class="legend">
+                  <span class="l-fuel">Fuel</span>
+                  <span class="l-maint">Maintenance</span>
+                </div>
+                <div class="chart" id="chart"></div>
+              </div>
             </div>
+
             <div class="card panel">
-              <h3>Pending faults <span class="count" id="fault-count">0</span></h3>
+              <h3>
+                <span>Pending faults</span>
+                <span class="count" id="fault-count">0</span>
+              </h3>
               <ul class="fault-list" id="faults"></ul>
             </div>
           </div>
 
           <div class="panels panels-even">
             <div class="card panel">
-              <h3>Documents expiring <span class="count" id="doc-count">0</span></h3>
+              <h3>
+                <span>Documents expiring</span>
+                <span class="count" id="doc-count">0</span>
+              </h3>
               <div class="table-wrap" id="docs"></div>
             </div>
+
             <div class="card panel">
-              <h3>Services due <span class="count" id="svc-count">0</span></h3>
+              <h3>
+                <span>Services due</span>
+                <span class="count" id="svc-count">0</span>
+              </h3>
               <div class="table-wrap" id="services"></div>
             </div>
           </div>
@@ -112,45 +368,61 @@
       (function () {
         var user = requireAuth();
         if (!user) return;
-        renderSidebar(user, 'dashboard.html');
+        renderSidebar(user, "dashboard.html");
 
-        var CURRENCY = 'KES'; // change to your currency code if needed
+        var CURRENCY = "KES";
 
-        function $(id) { return document.getElementById(id); }
+        function $(id) {
+          return document.getElementById(id);
+        }
 
         function money(n) {
+          var val = Number(n) || 0;
           try {
-            return new Intl.NumberFormat('en-KE', { style: 'currency', currency: CURRENCY, maximumFractionDigits: 0 }).format(n);
+            return new Intl.NumberFormat("en-KE", {
+              style: "currency",
+              currency: CURRENCY,
+              maximumFractionDigits: 0
+            }).format(val);
           } catch (e) {
-            return CURRENCY + ' ' + Math.round(n).toLocaleString();
+            return CURRENCY + " " + Math.round(val).toLocaleString();
           }
         }
 
         function fmtDate(iso) {
-          var p = String(iso).split('-');
-          return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]))
-            .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          var p = String(iso).split("-");
+          var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+          if (isNaN(d.getTime())) return esc(String(iso));
+          return d.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+          });
         }
 
         function dueBadge(days) {
-          if (days < 0) return '<span class="badge badge-unavailable">' + Math.abs(days) + 'd overdue</span>';
+          if (days < 0) return '<span class="badge badge-unavailable">' + Math.abs(days) + "d overdue</span>";
           if (days === 0) return '<span class="badge badge-unavailable">Today</span>';
-          if (days <= 14) return '<span class="badge badge-under_maintenance">in ' + days + 'd</span>';
-          return '<span class="badge badge-inactive">in ' + days + 'd</span>';
+          if (days <= 14) return '<span class="badge badge-under_maintenance">in ' + days + "d</span>";
+          return '<span class="badge badge-inactive">in ' + days + "d</span>";
         }
 
         function stat(label, value, note, accent) {
-          return '<div class="card stat stat-' + accent + '">' +
-            '<div class="stat-value">' + value + '</div>' +
-            '<div class="stat-label">' + label + '</div>' +
-            (note ? '<div class="stat-note">' + note + '</div>' : '') +
-            '</div>';
+          return (
+            '<div class="card stat stat-' + accent + '">' +
+              '<div class="stat-value">' + value + "</div>" +
+              '<div class="stat-label">' + label + "</div>" +
+              '<div class="stat-note">' + (note || "&nbsp;") + "</div>" +
+            "</div>"
+          );
         }
 
-        function setCount(id, n) { $(id).textContent = n; }
+        function setCount(id, n) {
+          $(id).textContent = n;
+        }
 
         function showError(msg) {
-          var box = $('error');
+          var box = $("error");
           box.textContent = msg;
           box.hidden = false;
         }
@@ -158,96 +430,127 @@
         function render(d) {
           var v = d.vehicles;
 
-          $('stats-fleet').innerHTML =
-            stat('Total vehicles', v.total, v.inactive ? v.inactive + ' inactive' : '', 'blue') +
-            stat('Active', v.active, '', 'green') +
-            stat('Available now', v.available, d.trips.in_progress + ' on a trip', 'green') +
-            stat('Under maintenance', v.under_maintenance, v.unavailable ? v.unavailable + ' unavailable' : '', 'amber');
+          $("stats-fleet").innerHTML =
+            stat("Total vehicles", v.total, v.inactive ? v.inactive + " inactive" : "", "blue") +
+            stat("Active", v.active, "", "green") +
+            stat("Available now", v.available, d.trips.in_progress + " on a trip", "green") +
+            stat("Under maintenance", v.under_maintenance, v.unavailable ? v.unavailable + " unavailable" : "", "amber");
 
-          $('stats-month').innerHTML =
-            stat('Trips', d.trips.this_month, d.trips.total + ' all time', 'blue') +
-            stat('Fuel spend', money(d.fuel.this_month_cost), d.fuel.this_month_litres.toLocaleString() + ' litres', 'blue') +
-            stat('Maintenance spend', money(d.maintenance.this_month_cost), '', 'amber') +
-            stat('Pending faults', d.faults.pending, d.documents.expired ? d.documents.expired + ' expired document(s)' : '', d.faults.pending ? 'red' : 'green');
+          $("stats-month").innerHTML =
+            stat("Trips", d.trips.this_month, d.trips.total + " all time", "blue") +
+            stat("Fuel spend", money(d.fuel.this_month_cost), Number(d.fuel.this_month_litres || 0).toLocaleString() + " litres", "blue") +
+            stat("Maintenance spend", money(d.maintenance.this_month_cost), "", "amber") +
+            stat("Pending faults", d.faults.pending, d.documents.expired ? d.documents.expired + " expired document(s)" : "", d.faults.pending ? "red" : "green");
 
           // Spending chart (bar heights in pixels)
           var maxVal = 0;
-          d.monthly.forEach(function (m) { maxVal = Math.max(maxVal, m.fuel, m.maintenance); });
+          d.monthly.forEach(function (m) {
+            maxVal = Math.max(maxVal, Number(m.fuel) || 0, Number(m.maintenance) || 0);
+          });
           var maxH = 140;
+
           if (!maxVal) {
-            $('chart').innerHTML = '<div class="empty" style="width:100%">No fuel or maintenance costs recorded yet.</div>';
+            $("chart").innerHTML = '<div class="empty" style="width:100%">No fuel or maintenance costs recorded yet.</div>';
           } else {
-            $('chart').innerHTML = d.monthly.map(function (m) {
-              return '<div class="chart-col">' +
-                '<div class="bars">' +
-                '<div class="bar bar-fuel" style="height:' + Math.round((m.fuel / maxVal) * maxH) + 'px" title="Fuel: ' + esc(money(m.fuel)) + '"></div>' +
-                '<div class="bar bar-maint" style="height:' + Math.round((m.maintenance / maxVal) * maxH) + 'px" title="Maintenance: ' + esc(money(m.maintenance)) + '"></div>' +
-                '</div>' +
-                '<div class="chart-label">' + esc(m.label) + '</div>' +
-                '</div>';
-            }).join('');
+            $("chart").innerHTML = d.monthly.map(function (m) {
+              var fuelH = Math.round(((Number(m.fuel) || 0) / maxVal) * maxH);
+              var maintH = Math.round(((Number(m.maintenance) || 0) / maxVal) * maxH);
+              return (
+                '<div class="chart-col">' +
+                  '<div class="bars">' +
+                    '<div class="bar bar-fuel" style="height:' + fuelH + 'px" title="Fuel: ' + esc(money(m.fuel)) + '"></div>' +
+                    '<div class="bar bar-maint" style="height:' + maintH + 'px" title="Maintenance: ' + esc(money(m.maintenance)) + '"></div>' +
+                  "</div>" +
+                  '<div class="chart-label">' + esc(m.label) + "</div>" +
+                "</div>"
+              );
+            }).join("");
           }
 
           // Pending faults
-          setCount('fault-count', d.faults.pending);
-          $('faults').innerHTML = d.faults.recent.length
+          setCount("fault-count", d.faults.pending);
+          $("faults").innerHTML = d.faults.recent.length
             ? d.faults.recent.map(function (f) {
-                var pending = f.status === 'pending_inspection';
-                return '<li>' +
-                  '<div class="fault-top"><strong>' + esc(f.registration_no) + '</strong>' +
-                  '<span class="badge ' + (pending ? 'badge-under_maintenance' : 'badge-inactive') + '">' + esc(f.status.replace(/_/g, ' ')) + '</span></div>' +
-                  '<div>' + esc(f.problem) + '</div>' +
-                  '<div class="fault-meta">' + (f.location ? esc(f.location) + ' · ' : '') + new Date(f.reported_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</div>' +
-                  '</li>';
-              }).join('')
+                var pending = f.status === "pending_inspection";
+                return (
+                  "<li>" +
+                    '<div class="fault-top">' +
+                      "<strong>" + esc(f.registration_no) + "</strong>" +
+                      '<span class="badge ' + (pending ? "badge-under_maintenance" : "badge-inactive") + '">' + esc(f.status.replace(/_/g, " ")) + "</span>" +
+                    "</div>" +
+                    '<div class="fault-problem">' + esc(f.problem) + "</div>" +
+                    '<div class="fault-meta">' +
+                      (f.location ? esc(f.location) + " · " : "") +
+                      new Date(f.reported_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
+                    "</div>" +
+                  "</li>"
+                );
+              }).join("")
             : '<li class="empty">No pending faults ✓</li>';
 
           // Documents
           var docs = d.documents.upcoming;
-          setCount('doc-count', d.documents.expired + d.documents.expiring_soon);
-          $('docs').innerHTML = docs.length
-            ? '<table><thead><tr><th>Vehicle</th><th>Document</th><th>Expires</th><th></th></tr></thead><tbody>' +
+          setCount("doc-count", d.documents.expired + d.documents.expiring_soon);
+          $("docs").innerHTML = docs.length
+            ? "<table><thead><tr><th>Vehicle</th><th>Document</th><th>Expires</th><th>Status</th></tr></thead><tbody>" +
               docs.map(function (x) {
-                return '<tr><td><strong>' + esc(x.registration_no) + '</strong></td><td>' + esc(x.type) + '</td><td>' + fmtDate(x.expiry_date) + '</td><td>' + dueBadge(x.days_left) + '</td></tr>';
-              }).join('') + '</tbody></table>'
+                return (
+                  "<tr>" +
+                    "<td><strong>" + esc(x.registration_no) + "</strong></td>" +
+                    "<td>" + esc(x.type) + "</td>" +
+                    "<td>" + fmtDate(x.expiry_date) + "</td>" +
+                    "<td>" + dueBadge(x.days_left) + "</td>" +
+                  "</tr>"
+                );
+              }).join("") +
+              "</tbody></table>"
             : '<div class="empty">Nothing expires in the next 30 days ✓</div>';
 
           // Services
           var svc = d.services.due;
-          setCount('svc-count', svc.length);
-          $('services').innerHTML = svc.length
-            ? '<table><thead><tr><th>Vehicle</th><th>Service</th><th>Due</th><th></th></tr></thead><tbody>' +
+          setCount("svc-count", svc.length);
+          $("services").innerHTML = svc.length
+            ? "<table><thead><tr><th>Vehicle</th><th>Service</th><th>Due</th><th>Status</th></tr></thead><tbody>" +
               svc.map(function (x) {
-                return '<tr><td><strong>' + esc(x.registration_no) + '</strong></td><td>' + esc(x.service_type) + '</td><td>' + fmtDate(x.next_service_date) + '</td><td>' + dueBadge(x.days_left) + '</td></tr>';
-              }).join('') + '</tbody></table>'
+                return (
+                  "<tr>" +
+                    "<td><strong>" + esc(x.registration_no) + "</strong></td>" +
+                    "<td>" + esc(x.service_type) + "</td>" +
+                    "<td>" + fmtDate(x.next_service_date) + "</td>" +
+                    "<td>" + dueBadge(x.days_left) + "</td>" +
+                  "</tr>"
+                );
+              }).join("") +
+              "</tbody></table>"
             : '<div class="empty">No services due in the next 30 days ✓</div>';
         }
 
         async function load() {
-          $('error').hidden = true;
-          var btn = $('refresh-btn');
+          $("error").hidden = true;
+          var btn = $("refresh-btn");
           btn.disabled = true;
-          btn.textContent = 'Loading…';
+          btn.textContent = "Loading…";
           try {
-            render(await api('/reports/dashboard'));
-            $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            render(await api("/reports/dashboard"));
+            $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
           } catch (err) {
             showError(err.message);
           } finally {
             btn.disabled = false;
-            btn.textContent = 'Refresh';
+            btn.textContent = "Refresh";
           }
         }
 
-        $('subtitle').textContent = 'Hello, ' + user.name + ' · ' +
-          new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        $("subtitle").textContent =
+          "Hello, " + user.name + " · " +
+          new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-        $('refresh-btn').addEventListener('click', load);
+        $("refresh-btn").addEventListener("click", load);
 
-        if (user.role === 'driver') {
-          $('dashboard').hidden = true;
-          $('no-access').hidden = false;
-          $('refresh-btn').hidden = true;
+        if (user.role === "driver") {
+          $("dashboard").hidden = true;
+          $("no-access").hidden = false;
+          $("refresh-btn").hidden = true;
         } else {
           load();
         }
