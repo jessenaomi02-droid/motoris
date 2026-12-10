@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1261d6">
   <title>Motoris | Sign In</title>
 
   <style>
@@ -132,6 +134,12 @@
       font-size: 12px;
       margin-top: 25px;
     }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 22px;
+      }
+    }
   </style>
 </head>
 
@@ -143,7 +151,13 @@
       <h2>Motoris</h2>
       <p class="muted">Sign in to continue</p>
 
-      <div id="errorMessage" class="error" role="alert" aria-live="polite" hidden></div>
+      <div
+        id="errorMessage"
+        class="error"
+        role="alert"
+        aria-live="polite"
+        hidden
+      ></div>
 
       <label for="email">Email</label>
       <input
@@ -156,6 +170,7 @@
       >
 
       <label for="password">Password</label>
+
       <div class="password-wrap">
         <input
           type="password"
@@ -165,7 +180,13 @@
           placeholder="Enter your password"
           required
         >
-        <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+
+        <button
+          type="button"
+          class="toggle-password"
+          id="togglePassword"
+          aria-label="Show password"
+        >
           Show
         </button>
       </div>
@@ -174,13 +195,23 @@
         Sign in
       </button>
 
-      <p class="footer">Motoris Vehicle Management System</p>
+      <p class="footer">
+        Motoris Vehicle Management System
+      </p>
 
     </form>
   </div>
 
+  <!-- Shared configuration -->
+  <script src="js/config.js"></script>
+
   <script>
-    const API_URL = "https://motoris-tvsg.onrender.com";
+    "use strict";
+
+    const API_URL = window.MOTORIS_API_URL;
+    const TOKEN_KEY = window.MOTORIS_TOKEN_KEY;
+    const USER_KEY = window.MOTORIS_USER_KEY;
+
     const REQUEST_TIMEOUT_MS = 20000;
 
     const form = document.getElementById("loginForm");
@@ -190,8 +221,8 @@
     const button = document.getElementById("loginButton");
     const errorMessage = document.getElementById("errorMessage");
 
-    function showError(msg) {
-      errorMessage.textContent = msg;
+    function showError(message) {
+      errorMessage.textContent = message;
       errorMessage.hidden = false;
     }
 
@@ -200,15 +231,28 @@
       errorMessage.hidden = true;
     }
 
+    // Verify configuration
+    if (!API_URL || !TOKEN_KEY || !USER_KEY) {
+      showError("Application configuration is missing. Please contact the administrator.");
+      button.disabled = true;
+    }
+
+    // Show or hide password
     togglePasswordBtn.addEventListener("click", () => {
       const isHidden = passwordInput.type === "password";
+
       passwordInput.type = isHidden ? "text" : "password";
       togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
-      togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+
+      togglePasswordBtn.setAttribute(
+        "aria-label",
+        isHidden ? "Hide password" : "Show password"
+      );
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    // Handle login
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
       clearError();
 
       const email = emailInput.value.trim();
@@ -226,52 +270,86 @@
         return;
       }
 
+      if (!API_URL || !TOKEN_KEY || !USER_KEY) {
+        showError("Application configuration is missing.");
+        return;
+      }
+
       button.disabled = true;
-      button.textContent = "Signing in…";
+      button.textContent = "Signing in...";
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      const timeoutId = setTimeout(() => {
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
 
       try {
-        const response = await fetch(`${API_URL}/api/auth/login`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ email, password }),
-          signal: controller.signal
-        });
+        const response = await fetch(
+          `${API_URL}/api/auth/login`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              email: email,
+              password: password
+            }),
+            signal: controller.signal
+          }
+        );
 
         let data = {};
+
         try {
           data = await response.json();
-        } catch {
+        } catch (error) {
           data = {};
         }
 
         if (!response.ok) {
-          throw new Error(data.message || `Sign in failed (${response.status})`);
+          throw new Error(
+            data.message || `Sign in failed (${response.status})`
+          );
         }
 
-        if (data.token) {
-          sessionStorage.setItem("motorisToken", data.token);
-        }
-        if (data.user) {
-          sessionStorage.setItem("motorisUser", JSON.stringify(data.user));
+        if (!data.token || !data.user) {
+          throw new Error(
+            "The server returned an incomplete login response."
+          );
         }
 
+        // Store authentication details
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+
+        sessionStorage.setItem(
+          USER_KEY,
+          JSON.stringify(data.user)
+        );
+
+        // Open dashboard
         window.location.href = "dashboard.html";
+
       } catch (error) {
+
         if (error.name === "AbortError") {
-          showError("Request timed out. The server may be waking up—please try again.");
+          showError(
+            "Request timed out. The server may be waking up. Please try again."
+          );
+
         } else if (error.message === "Failed to fetch") {
-          showError("Network error. Check your connection and try again.");
+          showError(
+            "Network error. Check your internet connection and try again."
+          );
+
         } else {
-          showError(error.message || "Login failed");
+          showError(error.message || "Login failed.");
         }
 
         button.disabled = false;
         button.textContent = "Sign in";
+
       } finally {
         clearTimeout(timeoutId);
       }
@@ -280,4 +358,3 @@
 
 </body>
 </html>
-
