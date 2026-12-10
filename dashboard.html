@@ -3,148 +3,312 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard | Motoris</title>
+    <title>Dashboard | Motoris Fleet Operations</title>
     <link rel="stylesheet" href="css/styles.css" />
     <style>
+      :root {
+        --bg-canvas: #f4f7fb;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f8fafc;
+        --border-hairline: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent-blue: #1d4ed8;
+        --accent-blue-soft: #eff6ff;
+        --accent-green: #15803d;
+        --accent-green-soft: #f0fdf4;
+        --accent-amber: #b45309;
+        --accent-amber-soft: #fffbeb;
+        --accent-red: #b91c1c;
+        --accent-red-soft: #fef2f2;
+        --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.03);
+        --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+      }
+
+      /* Top Command Header */
       .dash-head {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
+        align-items: flex-start;
         flex-wrap: wrap;
-        gap: 14px;
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid #e5e9f0;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding: 20px 24px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        box-shadow: var(--shadow-card);
+      }
+      .dash-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
       }
       .dash-head h1 {
-        margin: 0 0 4px;
-        font-size: 1.75rem;
-        letter-spacing: -0.02em;
-        color: #102a43;
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+      }
+      .role-chip {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--accent-blue-soft);
+        color: var(--accent-blue);
+        border: 1px solid #bfdbfe;
       }
       .dash-head .muted {
-        font-size: 0.92rem;
-        color: #627d98;
+        font-size: 0.9rem;
+        color: var(--text-muted);
       }
       .dash-meta {
         display: flex;
         align-items: center;
-        gap: 12px;
-        color: #627d98;
-        font-size: 0.86rem;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .updated-pill {
-        background: #f0f4f8;
-        color: #486581;
-        padding: 5px 10px;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-hairline);
+        padding: 6px 12px;
         border-radius: 999px;
+        font-size: 0.82rem;
         font-weight: 500;
       }
       .updated-pill:empty {
         display: none;
       }
 
-      .section-label {
+      /* Quick Navigation Strip */
+      .quick-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .quick-nav-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--text-muted);
+        margin-right: 4px;
+      }
+      .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        color: var(--text-secondary);
+        font-size: 0.83rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+      .nav-pill:hover {
+        color: var(--accent-blue);
+        border-color: #93c5fd;
+        background: var(--accent-blue-soft);
+        transform: translateY(-1px);
+      }
+
+      /* Section Labels */
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         margin: 24px 0 12px;
+      }
+      .section-label {
+        margin: 0;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #627d98;
+        color: var(--text-muted);
+      }
+      .section-link {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent-blue);
+        text-decoration: none;
+      }
+      .section-link:hover {
+        text-decoration: underline;
       }
 
+      /* KPI Cards */
       .stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
       }
       .stat {
-        padding: 18px 20px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-top: 3px solid var(--border-strong);
         border-radius: 12px;
-        border-left: 4px solid #cbd5e1;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        padding: 18px 20px;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       }
       .stat:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        box-shadow: var(--shadow-hover);
       }
-      .stat-blue { border-left-color: #2563eb; }
-      .stat-green { border-left-color: #16a34a; }
-      .stat-amber { border-left-color: #f59e0b; }
-      .stat-red { border-left-color: #dc2626; }
-      .stat-value {
-        font-size: 1.55rem;
-        font-weight: 700;
-        color: #102a43;
-        line-height: 1.2;
-      }
-      .stat-label {
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: #334e68;
-        margin-top: 6px;
-      }
-      .stat-note {
-        color: #627d98;
-        font-size: 0.8rem;
-        margin-top: 4px;
-        min-height: 1.1em;
-      }
+      .stat-blue { border-top-color: #2563eb; }
+      .stat-green { border-top-color: #16a34a; }
+      .stat-amber { border-top-color: #d97706; }
+      .stat-red { border-top-color: #dc2626; }
 
-      .panels {
-        display: grid;
-        grid-template-columns: 1.55fr 1fr;
-        gap: 16px;
-        margin-top: 16px;
-      }
-      .panels-even {
-        grid-template-columns: 1fr 1fr;
-      }
-      .panel {
-        padding: 20px;
-        border-radius: 12px;
-        min-width: 0;
-      }
-      .panel h3 {
-        margin: 0 0 14px;
-        font-size: 1rem;
-        font-weight: 700;
-        color: #102a43;
+      .stat-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 8px;
       }
+      .stat-label {
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+      .stat-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .stat-blue .stat-dot { background: #2563eb; }
+      .stat-green .stat-dot { background: #16a34a; }
+      .stat-amber .stat-dot { background: #d97706; }
+      .stat-red .stat-dot { background: #dc2626; }
+
+      .stat-value {
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.25;
+        margin-top: 8px;
+        letter-spacing: -0.02em;
+      }
+      .stat-note {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        margin-top: 6px;
+        min-height: 1.15em;
+      }
+
+      /* Main Content Panels */
+      .panels {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .panels-even {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        padding: 20px 22px;
+        box-shadow: var(--shadow-card);
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .panel-title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .panel-sub {
+        font-weight: 500;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
       .panel .count {
-        background: #eef2f6;
-        color: #334e68;
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        border: 1px solid var(--border-hairline);
         font-size: 0.76rem;
-        padding: 3px 10px;
+        padding: 2px 10px;
         border-radius: 999px;
         font-weight: 700;
       }
-      .empty {
-        color: #627d98;
-        padding: 28px 12px;
-        text-align: center;
-        font-size: 0.9rem;
-        background: #f8fafc;
-        border-radius: 8px;
+      .panel-action {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent-blue);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .panel-action:hover {
+        text-decoration: underline;
       }
 
-      .chart-wrap {
-        background: #f8fafc;
-        border: 1px solid #edf2f7;
+      .empty {
+        color: var(--text-secondary);
+        padding: 30px 14px;
+        text-align: center;
+        font-size: 0.88rem;
+        background: var(--bg-subtle);
+        border: 1px dashed var(--border-strong);
         border-radius: 10px;
-        padding: 14px 14px 10px;
+      }
+
+      /* Chart */
+      .chart-wrap {
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        padding: 14px 16px 12px;
+      }
+      .chart-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
       }
       .legend {
         display: flex;
-        gap: 18px;
+        gap: 16px;
         font-size: 0.82rem;
-        font-weight: 500;
-        color: #486581;
-        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--text-secondary);
       }
       .legend span::before {
         content: "";
@@ -156,7 +320,7 @@
         vertical-align: middle;
       }
       .legend .l-fuel::before { background: #2563eb; }
-      .legend .l-maint::before { background: #f59e0b; }
+      .legend .l-maint::before { background: #d97706; }
 
       .chart {
         display: flex;
@@ -164,7 +328,7 @@
         gap: 12px;
         height: 185px;
         padding-top: 8px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border-strong);
       }
       .chart-col {
         flex: 1;
@@ -179,7 +343,7 @@
         display: flex;
         align-items: flex-end;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         width: 100%;
       }
       .bar {
@@ -188,36 +352,43 @@
         min-height: 3px;
         border-radius: 5px 5px 0 0;
         transition: opacity 0.15s ease, transform 0.15s ease;
+        cursor: pointer;
       }
       .bar:hover {
-        opacity: 0.85;
+        opacity: 0.88;
         transform: translateY(-2px);
       }
-      .bar-fuel { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); }
-      .bar-maint { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); }
+      .bar-fuel { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
+      .bar-maint { background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); }
       .chart-label {
         margin-top: 8px;
         font-size: 0.76rem;
         font-weight: 600;
-        color: #627d98;
+        color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100%;
       }
 
+      /* Faults List */
       .fault-list {
         list-style: none;
         margin: 0;
         padding: 0;
       }
       .fault-list li {
-        padding: 12px 0;
-        border-top: 1px solid #eef2f6;
+        padding: 12px 10px;
+        margin: 0 -10px;
+        border-radius: 8px;
+        border-top: 1px solid #f1f5f9;
+        transition: background-color 0.12s ease;
+      }
+      .fault-list li:hover {
+        background-color: var(--bg-subtle);
       }
       .fault-list li:first-child {
         border-top: 0;
-        padding-top: 0;
       }
       .fault-top {
         display: flex;
@@ -226,16 +397,23 @@
         gap: 8px;
         margin-bottom: 4px;
       }
-      .fault-problem {
-        color: #102a43;
+      .fault-reg {
+        font-weight: 700;
+        color: var(--text-primary);
         font-size: 0.9rem;
       }
+      .fault-problem {
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.4;
+      }
       .fault-meta {
-        color: #627d98;
-        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-size: 0.78rem;
         margin-top: 4px;
       }
 
+      /* Tables */
       .table-wrap {
         overflow-x: auto;
       }
@@ -244,27 +422,46 @@
         border-collapse: collapse;
       }
       .panel table th {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #627d98;
-        border-bottom: 1px solid #e2e8f0;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border-hairline);
         text-align: left;
+        padding: 8px 8px 10px;
       }
-      .panel table th,
       .panel table td {
-        padding: 10px 8px;
-        font-size: 0.88rem;
+        padding: 11px 8px;
+        font-size: 0.87rem;
+        color: var(--text-secondary);
+        vertical-align: middle;
+      }
+      .panel table td strong {
+        color: var(--text-primary);
       }
       .panel table tbody tr {
         border-bottom: 1px solid #f1f5f9;
         transition: background-color 0.12s ease;
       }
       .panel table tbody tr:hover {
-        background-color: #f8fafc;
+        background-color: var(--bg-subtle);
       }
       .panel table tbody tr:last-child {
         border-bottom: 0;
+      }
+
+      /* Skeleton Loading */
+      .skeleton {
+        background: linear-gradient(90deg, #eef2f6 25%, #f8fafc 50%, #eef2f6 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.3s infinite linear;
+        border-radius: 6px;
+        color: transparent !important;
+      }
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
       }
 
       @media (max-width: 1100px) {
@@ -276,6 +473,12 @@
         .panels,
         .panels-even {
           grid-template-columns: 1fr;
+        }
+        .dash-head {
+          padding: 16px;
+        }
+        .panel {
+          padding: 16px;
         }
       }
       @media (max-width: 520px) {
@@ -292,7 +495,10 @@
       <main class="content">
         <div class="dash-head">
           <div>
-            <h1>Dashboard</h1>
+            <div class="dash-title-row">
+              <h1>Fleet Dashboard</h1>
+              <span class="role-chip" id="role-badge"></span>
+            </div>
             <div class="muted" id="subtitle"></div>
           </div>
           <div class="dash-meta">
@@ -301,32 +507,53 @@
           </div>
         </div>
 
+        <nav class="quick-nav" aria-label="Quick module navigation" id="quick-nav">
+          <span class="quick-nav-label">Jump to:</span>
+          <a class="nav-pill" href="vehicles.html">Vehicles</a>
+          <a class="nav-pill" href="trips.html">Trips</a>
+          <a class="nav-pill" href="fuel.html">Fuel Logs</a>
+          <a class="nav-pill" href="maintenance.html">Maintenance</a>
+          <a class="nav-pill" href="faults.html">Faults</a>
+          <a class="nav-pill" href="documents.html">Documents</a>
+        </nav>
+
         <p class="error" id="error" role="alert" hidden></p>
 
         <div class="card panel" id="no-access" hidden>
-          <h3>Welcome</h3>
+          <h3>Welcome to Motoris</h3>
           <p class="muted">
-            The fleet dashboard is for administrators, managers, finance officers, and mechanics. Drivers can use the pages in the menu.
+            The executive fleet dashboard is available to administrators, managers, finance officers, and mechanics. Use the navigation menu to view your assigned trips and tasks.
           </p>
         </div>
 
         <div id="dashboard">
-          <div class="section-label">Fleet Overview</div>
+          <div class="section-header">
+            <h2 class="section-label">Fleet Overview</h2>
+            <a class="section-link" href="vehicles.html">Manage fleet →</a>
+          </div>
           <div class="stats" id="stats-fleet"></div>
 
-          <div class="section-label">This Month</div>
+          <div class="section-header">
+            <h2 class="section-label">This Month Performance</h2>
+            <a class="section-link" href="trips.html">View trips →</a>
+          </div>
           <div class="stats" id="stats-month"></div>
 
           <div class="panels">
             <div class="card panel">
               <h3>
-                <span>Fuel &amp; maintenance spending</span>
-                <span class="muted" style="font-weight:400;font-size:0.82rem">Last 6 months</span>
+                <span class="panel-title-group">
+                  <span>Fuel &amp; maintenance spending</span>
+                  <span class="panel-sub">Last 6 months</span>
+                </span>
+                <a class="panel-action" href="fuel.html">Fuel logs →</a>
               </h3>
               <div class="chart-wrap">
-                <div class="legend">
-                  <span class="l-fuel">Fuel</span>
-                  <span class="l-maint">Maintenance</span>
+                <div class="chart-toolbar">
+                  <div class="legend">
+                    <span class="l-fuel">Fuel</span>
+                    <span class="l-maint">Maintenance</span>
+                  </div>
                 </div>
                 <div class="chart" id="chart"></div>
               </div>
@@ -334,8 +561,11 @@
 
             <div class="card panel">
               <h3>
-                <span>Pending faults</span>
-                <span class="count" id="fault-count">0</span>
+                <span class="panel-title-group">
+                  <span>Pending faults</span>
+                  <span class="count" id="fault-count">0</span>
+                </span>
+                <a class="panel-action" href="faults.html">All faults →</a>
               </h3>
               <ul class="fault-list" id="faults"></ul>
             </div>
@@ -344,16 +574,22 @@
           <div class="panels panels-even">
             <div class="card panel">
               <h3>
-                <span>Documents expiring</span>
-                <span class="count" id="doc-count">0</span>
+                <span class="panel-title-group">
+                  <span>Documents expiring</span>
+                  <span class="count" id="doc-count">0</span>
+                </span>
+                <a class="panel-action" href="documents.html">Documents →</a>
               </h3>
               <div class="table-wrap" id="docs"></div>
             </div>
 
             <div class="card panel">
               <h3>
-                <span>Services due</span>
-                <span class="count" id="svc-count">0</span>
+                <span class="panel-title-group">
+                  <span>Services due</span>
+                  <span class="count" id="svc-count">0</span>
+                </span>
+                <a class="panel-action" href="maintenance.html">Maintenance →</a>
               </h3>
               <div class="table-wrap" id="services"></div>
             </div>
@@ -410,11 +646,27 @@
         function stat(label, value, note, accent) {
           return (
             '<div class="card stat stat-' + accent + '">' +
+              '<div class="stat-top">' +
+                '<div class="stat-label">' + label + "</div>" +
+                '<span class="stat-dot" aria-hidden="true"></span>' +
+              "</div>" +
               '<div class="stat-value">' + value + "</div>" +
-              '<div class="stat-label">' + label + "</div>" +
               '<div class="stat-note">' + (note || "&nbsp;") + "</div>" +
             "</div>"
           );
+        }
+
+        function renderSkeletons() {
+          var skelStat = stat("Loading…", "000", "Fetching live metrics", "blue").replace(
+            /class="stat-value">/g,
+            'class="stat-value skeleton">'
+          );
+          $("stats-fleet").innerHTML = skelStat + skelStat + skelStat + skelStat;
+          $("stats-month").innerHTML = skelStat + skelStat + skelStat + skelStat;
+          $("chart").innerHTML = '<div class="empty" style="width:100%">Loading spending chart…</div>';
+          $("faults").innerHTML = '<li class="empty">Loading pending faults…</li>';
+          $("docs").innerHTML = '<div class="empty">Checking document expiries…</div>';
+          $("services").innerHTML = '<div class="empty">Checking service schedules…</div>';
         }
 
         function setCount(id, n) {
@@ -431,16 +683,21 @@
           var v = d.vehicles;
 
           $("stats-fleet").innerHTML =
-            stat("Total vehicles", v.total, v.inactive ? v.inactive + " inactive" : "", "blue") +
-            stat("Active", v.active, "", "green") +
+            stat("Total vehicles", v.total, v.inactive ? v.inactive + " inactive" : "All fleet units", "blue") +
+            stat("Active", v.active, "In service status", "green") +
             stat("Available now", v.available, d.trips.in_progress + " on a trip", "green") +
-            stat("Under maintenance", v.under_maintenance, v.unavailable ? v.unavailable + " unavailable" : "", "amber");
+            stat("Under maintenance", v.under_maintenance, v.unavailable ? v.unavailable + " unavailable" : "Workshop status", "amber");
 
           $("stats-month").innerHTML =
             stat("Trips", d.trips.this_month, d.trips.total + " all time", "blue") +
             stat("Fuel spend", money(d.fuel.this_month_cost), Number(d.fuel.this_month_litres || 0).toLocaleString() + " litres", "blue") +
-            stat("Maintenance spend", money(d.maintenance.this_month_cost), "", "amber") +
-            stat("Pending faults", d.faults.pending, d.documents.expired ? d.documents.expired + " expired document(s)" : "", d.faults.pending ? "red" : "green");
+            stat("Maintenance spend", money(d.maintenance.this_month_cost), "Current month", "amber") +
+            stat(
+              "Pending faults",
+              d.faults.pending,
+              d.documents.expired ? d.documents.expired + " expired document(s)" : "No expired docs",
+              d.faults.pending ? "red" : "green"
+            );
 
           // Spending chart (bar heights in pixels)
           var maxVal = 0;
@@ -475,7 +732,7 @@
                 return (
                   "<li>" +
                     '<div class="fault-top">' +
-                      "<strong>" + esc(f.registration_no) + "</strong>" +
+                      '<span class="fault-reg">' + esc(f.registration_no) + "</span>" +
                       '<span class="badge ' + (pending ? "badge-under_maintenance" : "badge-inactive") + '">' + esc(f.status.replace(/_/g, " ")) + "</span>" +
                     "</div>" +
                     '<div class="fault-problem">' + esc(f.problem) + "</div>" +
@@ -530,6 +787,7 @@
           var btn = $("refresh-btn");
           btn.disabled = true;
           btn.textContent = "Loading…";
+          renderSkeletons();
           try {
             render(await api("/reports/dashboard"));
             $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -541,14 +799,21 @@
           }
         }
 
+        if (user.role) {
+          $("role-badge").textContent = String(user.role).replace(/_/g, " ");
+        } else {
+          $("role-badge").hidden = true;
+        }
+
         $("subtitle").textContent =
-          "Hello, " + user.name + " · " +
+          "Welcome back, " + user.name + " · " +
           new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
         $("refresh-btn").addEventListener("click", load);
 
         if (user.role === "driver") {
           $("dashboard").hidden = true;
+          $("quick-nav").hidden = true;
           $("no-access").hidden = false;
           $("refresh-btn").hidden = true;
         } else {
