@@ -30,6 +30,7 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 // Routes
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/vehicles', require('./routes/vehicles.routes'));
+app.use('/api/reports', require('./routes/reports.routes'));
 // Add the next modules here as you build them:
 // app.use('/api/drivers', require('./routes/drivers.routes'));
 // app.use('/api/trips', require('./routes/trips.routes'));
