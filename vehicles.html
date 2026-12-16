@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motoris | Vehicles</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263449;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #102b50;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    padding-left: 12px;
+}
+
+.logo span {
+    color: #42a5ff;
+}
+
+.sidebar h4 {
+    font-size: 11px;
+    color: #8ea4c1;
+    margin: 25px 12px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #c4d2e4;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #0878ed;
+    color: white;
+}
+
+.sidebar a i {
+    width: 18px;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: #7c8b9d;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.avatar {
+    background: #0878ed;
+    color: white;
+    border-radius: 50%;
+    padding: 10px 13px;
+    font-weight: 600;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.page-header h1 {
+    font-size: 25px;
+}
+
+.page-header p {
+    color: #8290a2;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: #0878ed;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0664c7;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: #8290a2;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    background: #eaf3ff;
+    color: #0878ed;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.green { color: #16a36a; }
+.orange { color: #e89b25; }
+.red { color: #e34c4c; }
+
+/* REGISTRY */
+.registry {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.registry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.registry-header h2 {
+    font-size: 17px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    padding: 11px 13px;
+    border: 1px solid #e0e6ee;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #0878ed;
+}
+
+.search {
+    width: 240px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    text-align: left;
+    padding: 15px 12px;
+    font-size: 11px;
+    color: #8492a5;
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+td {
+    padding: 16px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+tbody tr:hover {
+    background: #f9fbfe;
+}
+
+.vehicle-name {
+    font-weight: 600;
+    color: #263449;
+}
+
+.vehicle-sub {
+    display: block;
+    font-size: 10px;
+    color: #8995a5;
+    margin-top: 4px;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.active {
+    background: #e5f8ee;
+    color: #15965c;
+}
+
+.maintenance {
+    background: #fff3dc;
+    color: #d48b14;
+}
+
+.inactive {
+    background: #ffe9e9;
+    color: #dc4545;
+}
+
+.action-btn {
+    background: #edf4ff;
+    color: #0878ed;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #8995a5;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,45,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    width: 650px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+}
+
+.close {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 15px;
+        padding: 0;
+        text-align: center;
+    }
+
+    .logo span,
+    .sidebar h4,
+    .sidebar a span {
+        display: none;
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 18px 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .registry-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .controls {
+        width: 100%;
+    }
+
+    .controls select {
+        flex: 1;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: span 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">MOTOR<span>IS</span></div>
+
+    <h4>MAIN MENU</h4>
+
+    <a href="index.html">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+    </a>
+
+    <a href="vehicles.html" class="active">
+        <i class="fas fa-car"></i><span>Vehicles</span>
+    </a>
+
+    <a href="trips.html">
+        <i class="fas fa-route"></i><span>Trips</span>
+    </a>
+
+    <a href="fuel.html">
+        <i class="fas fa-gas-pump"></i><span>Fuel Logs</span>
+    </a>
+
+    <a href="maintenance.html">
+        <i class="fas fa-wrench"></i><span>Maintenance</span>
+    </a>
+
+    <a href="faults.html">
+        <i class="fas fa-triangle-exclamation"></i><span>Faults</span>
+    </a>
+
+    <a href="documents.html">
+        <i class="fas fa-folder"></i><span>Documents</span>
+    </a>
+
+    <h4>MANAGEMENT</h4>
+
+    <a href="reports.html">
+        <i class="fas fa-chart-line"></i><span>Reports</span>
+    </a>
+
+    <a href="settings.html">
+        <i class="fas fa-cog"></i><span>Settings</span>
+    </a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h2>Vehicle Management</h2>
+            <p>Fleet Management System / Vehicles</p>
+        </div>
+
+        <div class="profile">
+            <span>Administrator</span>
+            <div class="avatar">A</div>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div>
+            <h1>Vehicles</h1>
+            <p>Register, monitor and manage your fleet vehicles.</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="openModal()">
+            <i class="fas fa-plus"></i> Add Vehicle
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <h3>Total Vehicles</h3>
+                <div class="stat-icon"><i class="fas fa-car"></i></div>
+            </div>
+            <h2 id="totalVehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <h3>Active Vehicles</h3>
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            </div>
+            <h2 class="green" id="activeVehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <h3>Under Maintenance</h3>
+                <div class="stat-icon"><i class="fas fa-wrench"></i></div>
+            </div>
+            <h2 class="orange" id="maintenanceVehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <h3>Inactive Vehicles</h3>
+                <div class="stat-icon"><i class="fas fa-ban"></i></div>
+            </div>
+            <h2 class="red" id="inactiveVehicles">0</h2>
+        </div>
+
+    </div>
+
+    <!-- VEHICLE REGISTRY -->
+    <section class="registry">
+
+        <div class="registry-header">
+            <h2>Vehicle Registry</h2>
+
+            <div class="controls">
+                <input type="text" id="searchInput"
+                    class="search"
+                    placeholder="Search registration, make or model..."
+                    oninput="renderVehicles()">
+
+                <select id="statusFilter" onchange="renderVehicles()">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="maintenance">Under Maintenance</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>REGISTRATION</th>
+                        <th>VEHICLE</th>
+                        <th>YEAR</th>
+                        <th>FUEL TYPE</th>
+                        <th>MILEAGE</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vehicleTable">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Loading vehicles...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<!-- ADD VEHICLE MODAL -->
+<div class="modal" id="vehicleModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Add New Vehicle</h2>
+            <button class="close" onclick="closeModal()">&times;</button>
+        </div>
+
+        <form id="vehicleForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Registration Number *</label>
+                    <input type="text" name="registration_number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Make *</label>
+                    <input type="text" name="make" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Model *</label>
+                    <input type="text" name="model" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Year of Manufacture</label>
+                    <input type="number" name="year" min="1900" max="2100">
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Type</label>
+                    <select name="vehicle_type">
+                        <option value="">Select Type</option>
+                        <option>Pickup</option>
+                        <option>SUV</option>
+                        <option>Sedan</option>
+                        <option>Van</option>
+                        <option>Truck</option>
+                        <option>Bus</option>
+                        <option>Motorcycle</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Fuel Type</label>
+                    <select name="fuel_type">
+                        <option value="">Select Fuel</option>
+                        <option>Petrol</option>
+                        <option>Diesel</option>
+                        <option>Hybrid</option>
+                        <option>Electric</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Transmission</label>
+                    <select name="transmission">
+                        <option value="">Select Transmission</option>
+                        <option>Manual</option>
+                        <option>Automatic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Mileage (KM) *</label>
+                    <input type="number" name="mileage" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ownership</label>
+                    <select name="ownership">
+                        <option value="">Select Ownership</option>
+                        <option>Company Owned</option>
+                        <option>Leased</option>
+                        <option>Rented</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Status</label>
+                    <select name="status">
+                        <option value="active">Active</option>
+                        <option value="under_maintenance">Under Maintenance</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Additional Notes</label>
+                    <input type="text" name="notes" placeholder="Optional vehicle information">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn"
+                    style="background:#edf0f5"
+                    onclick="closeModal()">Cancel</button>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Vehicle
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+const API_URL = "https://motoris-tvsg.onrender.com";
+
+let vehicles = [];
+let editingVehicleId = null;
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+async function apiRequest(path, options = {}) {
+    const token = getToken();
+
+    if (!token) {
+        throw new Error("Your session has expired. Please log in again.");
+    }
+
+    const response = await fetch(API_URL + path, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+            ...options.headers
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || data.message || "Request failed");
+    }
+
+    return data;
+}
+
+function normalizeStatus(status) {
+    const value = String(status || "").toLowerCase();
+
+    if (value === "active") return "active";
+
+    if (value.includes("maintenance")) return "maintenance";
+
+    return "inactive";
+}
+
+function formatStatus(status) {
+    const value = normalizeStatus(status);
+
+    if (value === "maintenance") return "Under Maintenance";
+
+    return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+async function loadVehicles() {
+    try {
+        const data = await apiRequest("/api/vehicles");
+
+        vehicles = Array.isArray(data)
+            ? data
+            : data.vehicles || data.data || [];
+
+        renderVehicles();
+
+    } catch (error) {
+        document.getElementById("vehicleTable").innerHTML =
+            `<tr><td colspan="7" class="empty">
+            ${error.message}
+            </td></tr>`;
+    }
+}
+
+function renderVehicles() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = vehicles.filter(vehicle => {
+
+        const text = [
+            vehicle.registration_number,
+            vehicle.make,
+            vehicle.model
+        ].join(" ").toLowerCase();
+
+        const status = normalizeStatus(vehicle.status);
+
+        return text.includes(search) &&
+            (!filter || status === filter);
+    });
+
+    document.getElementById("totalVehicles").textContent = vehicles.length;
+
+    document.getElementById("activeVehicles").textContent =
+        vehicles.filter(v => normalizeStatus(v.status) === "active").length;
+
+    document.getElementById("maintenanceVehicles").textContent =
+        vehicles.filter(v => normalizeStatus(v.status) === "maintenance").length;
+
+    document.getElementById("inactiveVehicles").textContent =
+        vehicles.filter(v => normalizeStatus(v.status) === "inactive").length;
+
+    const table = document.getElementById("vehicleTable");
+
+    if (filtered.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    No vehicles found.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    table.innerHTML = filtered.map(vehicle => {
+
+        const status = normalizeStatus(vehicle.status);
+
+        return `
+        <tr>
+            <td><strong>${escapeHTML(vehicle.registration_number)}</strong></td>
+            <td>
+                <span class="vehicle-name">
+                    ${escapeHTML(vehicle.make)} ${escapeHTML(vehicle.model)}
+                </span>
+                <span class="vehicle-sub">
+                    ${escapeHTML(vehicle.vehicle_type || "Vehicle")}
+                </span>
+            </td>
+            <td>${escapeHTML(vehicle.year || "-")}</td>
+            <td>${escapeHTML(vehicle.fuel_type || "-")}</td>
+            <td>${Number(vehicle.mileage || 0).toLocaleString()} km</td>
+            <td>
+                <span class="status ${status}">
+                    ${formatStatus(vehicle.status)}
+                </span>
+            </td>
+            <td>
+                <button class="action-btn"
+                    onclick="editVehicle('${escapeHTML(vehicle.id)}')">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function openModal() {
+    editingVehicleId = null;
+    document.getElementById("vehicleForm").reset();
+    document.querySelector("#vehicleModal h2").textContent = "Add New Vehicle";
+    document.querySelector("#vehicleForm button[type='submit']").textContent = "Save Vehicle";
+    document.getElementById("vehicleModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("vehicleModal").style.display = "none";
+}
+
+function editVehicle(id) {
+    const vehicle = vehicles.find(v => String(v.id) === String(id));
+
+    if (!vehicle) return;
+
+    editingVehicleId = id;
+
+    const form = document.getElementById("vehicleForm");
+
+    const fields = [
+        "registration_number",
+        "make",
+        "model",
+        "year",
+        "vehicle_type",
+        "fuel_type",
+        "transmission",
+        "mileage",
+        "ownership",
+        "status",
+        "notes"
+    ];
+
+    fields.forEach(field => {
+        if (form.elements[field]) {
+            form.elements[field].value = vehicle[field] ?? "";
+        }
+    });
+
+    if (form.elements.status) {
+        form.elements.status.value =
+            String(vehicle.status || "active").toLowerCase().includes("maintenance")
+                ? "under_maintenance"
+                : normalizeStatus(vehicle.status);
+    }
+
+    document.querySelector("#vehicleModal h2").textContent = "Edit Vehicle";
+    document.querySelector("#vehicleForm button[type='submit']").textContent = "Update Vehicle";
+
+    document.getElementById("vehicleModal").style.display = "flex";
+}
+
+document.getElementById("vehicleForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const vehicle = Object.fromEntries(formData.entries());
+
+    vehicle.year = vehicle.year ? Number(vehicle.year) : null;
+    vehicle.mileage = Number(vehicle.mileage);
+
+    const submitButton = this.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
+
+    try {
+
+        const path = editingVehicleId
+            ? `/api/vehicles/${encodeURIComponent(editingVehicleId)}`
+            : "/api/vehicles";
+
+        await apiRequest(path, {
+            method: editingVehicleId ? "PUT" : "POST",
+            body: JSON.stringify(vehicle)
+        });
+
+        alert(editingVehicleId
+            ? "Vehicle updated successfully."
+            : "Vehicle registered successfully.");
+
+        closeModal();
+        await loadVehicles();
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = editingVehicleId
+            ? "Update Vehicle"
+            : "Save Vehicle";
+    }
+});
+
+window.addEventListener("click", function(e) {
+    if (e.target === document.getElementById("vehicleModal")) {
+        closeModal();
+    }
+});
+
+loadVehicles();
+</script>
+
+</body>
+</html>
